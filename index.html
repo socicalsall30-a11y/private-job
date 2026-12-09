@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#102c3b" />
+    <meta name="description" content="Private Job — trusted private-sector hiring for India. Find verified HR recruiters and move faster." />
+    <meta property="og:title" content="Private Job | Pvt Job" />
+    <meta property="og:description" content="Find trusted HR recruiters, private jobs, and faster hiring through Private Job." />
+    <meta property="og:type" content="website" />
+    <title>Private Job | Pvt Job</title>
+    <style>
+:root {
+  --ink: #102c3b;
+  --ink-2: #234655;
+  --muted: #6d8188;
+  --paper: #f6f7f2;
+  --paper-2: #edf1ec;
+  --white: #ffffff;
+  --mint: #73e0bd;
+  --mint-dark: #2b9b79;
+  --saffron: #f6b95b;
+  --coral: #e46f63;
+  --line: rgba(16, 44, 59, 0.12);
+  --shadow: 0 18px 44px rgba(16, 44, 59, 0.11);
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 11px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: radial-gradient(circle at 80% -15%, rgba(115,224,189,.24), transparent 33rem), var(--paper); }
+button, input, select, textarea { font: inherit; }
+button { border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+#app { min-height: 100vh; }
+.noscript { max-width: 640px; margin: 0 auto; padding: 18vh 24px; }
+
+.app-shell { min-height: 100vh; padding-bottom: 30px; }
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 78px; padding: 14px clamp(18px, 5vw, 72px); background: rgba(246,247,242,.88); border-bottom: 1px solid rgba(16,44,59,.07); backdrop-filter: blur(18px); }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; color: var(--ink); background: var(--mint); border-radius: 13px; font-weight: 900; letter-spacing: -0.08em; box-shadow: 0 7px 18px rgba(43,155,121,.2); }
+.brand-copy { display: grid; line-height: 1; }
+.brand-name { font-size: 17px; font-weight: 850; letter-spacing: -0.04em; white-space: nowrap; }
+.brand-tag { width: fit-content; margin-top: 4px; color: var(--mint-dark); font-size: 9px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+.top-actions { display: flex; align-items: center; gap: 10px; }
+.header-user { display: none; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.header-user strong { color: var(--ink); }
+
+.desktop-nav { display: none; align-items: center; gap: 4px; }
+.nav-link { padding: 10px 12px; border-radius: 10px; color: var(--muted); font-size: 12px; font-weight: 750; }
+.nav-link:hover, .nav-link.active { color: var(--ink); background: var(--white); box-shadow: 0 4px 14px rgba(16,44,59,.06); }
+.icon-button { display: inline-grid; place-items: center; width: 42px; height: 42px; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 50%; font-size: 20px; box-shadow: 0 7px 18px rgba(16,44,59,.06); }
+.icon-button:hover { transform: translateY(-1px); }
+.desktop-menu-button { display: inline-grid; }
+
+.page { width: min(1180px, calc(100% - 36px)); margin: 0 auto; padding: 28px 0 116px; }
+.page-narrow { width: min(880px, calc(100% - 36px)); }
+.hero { display: grid; gap: 26px; padding: 22px 0 30px; }
+.hero-kicker, .eyebrow { color: var(--mint-dark); font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+.hero h1 { max-width: 720px; margin: 12px 0 14px; font-size: clamp(34px, 7vw, 72px); line-height: .98; letter-spacing: -.075em; }
+.hero h1 em { color: var(--mint-dark); font-style: normal; }
+.hero p { max-width: 570px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.hero-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-self: end; }
+.metric-card { min-height: 112px; padding: 17px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow); }
+.metric-value { display: block; font-size: 28px; font-weight: 900; letter-spacing: -.06em; }
+.metric-label { display: block; margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.35; }
+
+.section { margin-top: 30px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 13px; }
+.section-heading h2 { margin: 0; font-size: 21px; letter-spacing: -.045em; }
+.section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.section-link { color: var(--mint-dark); font-size: 12px; font-weight: 800; white-space: nowrap; }
+
+.feed-grid { display: grid; gap: 14px; }
+.hr-card, .job-card, .panel, .auth-card { background: rgba(255,255,255,.88); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+.hr-card { position: relative; display: grid; gap: 15px; padding: 18px; overflow: hidden; }
+.hr-card::after { position: absolute; top: -34px; right: -38px; width: 120px; height: 120px; background: rgba(115,224,189,.16); border-radius: 50%; content: ""; }
+.hr-card-top { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.person { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.avatar { display: grid; flex: 0 0 auto; place-items: center; width: 50px; height: 50px; color: var(--ink); background: linear-gradient(140deg, var(--mint), #c9f5e7); border-radius: 16px; font-size: 17px; font-weight: 900; }
+.avatar.small { width: 38px; height: 38px; border-radius: 12px; font-size: 13px; }
+.person h3, .job-card h3 { margin: 0; font-size: 16px; letter-spacing: -.035em; }
+.person-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 5px; color: var(--muted); font-size: 11px; }
+.verified { display: inline-flex; align-items: center; gap: 4px; color: var(--mint-dark); font-weight: 800; }
+.verified::before { display: inline-grid; place-items: center; width: 14px; height: 14px; color: var(--ink); background: var(--mint); border-radius: 50%; content: "✓"; font-size: 10px; }
+.rating { color: #a86600; font-size: 14px; font-weight: 900; white-space: nowrap; }
+.rank-note { padding: 10px 12px; color: var(--ink-2); background: var(--paper-2); border-radius: 10px; font-size: 11px; line-height: 1.4; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.job-card { display: grid; gap: 15px; padding: 18px; }
+.job-top { display: flex; justify-content: space-between; gap: 12px; }
+.job-company { margin-top: 5px; color: var(--muted); font-size: 12px; }
+.job-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag { display: inline-flex; align-items: center; width: fit-content; padding: 6px 9px; color: var(--ink-2); background: var(--paper-2); border-radius: 999px; font-size: 10px; font-weight: 750; }
+.tag.mint { color: var(--mint-dark); background: rgba(115,224,189,.2); }
+.job-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 2px; border-top: 1px solid var(--line); }
+.job-pay { color: var(--ink); font-size: 13px; font-weight: 850; }
+.job-meta { color: var(--muted); font-size: 11px; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 0 15px; color: var(--white); background: var(--ink); border-radius: 11px; font-size: 12px; font-weight: 800; transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+.button:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(16,44,59,.14); }
+.button.secondary { color: var(--ink); background: var(--white); border: 1px solid var(--line); }
+.button.mint { color: var(--ink); background: var(--mint); }
+.button.saffron { color: var(--ink); background: var(--saffron); }
+.button.coral { background: var(--coral); }
+.button.full { width: 100%; }
+.button.compact { min-height: 34px; padding: 0 11px; font-size: 11px; }
+
+.panel { padding: 20px; }
+.dashboard-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 20px; }
+.dashboard-head h1 { margin: 7px 0 0; font-size: clamp(27px, 5vw, 42px); line-height: 1; letter-spacing: -.065em; }
+.dashboard-head p { max-width: 520px; margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.split { display: grid; gap: 14px; }
+.stat-row { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.stat { padding: 14px; background: var(--paper-2); border-radius: 13px; }
+.stat strong { display: block; font-size: 22px; letter-spacing: -.05em; }
+.stat span { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+.list { display: grid; gap: 8px; margin-top: 14px; }
+.list-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.list-row:last-child { border-bottom: 0; }
+.list-row-copy { min-width: 0; }
+.list-row-copy strong { display: block; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.list-row-copy span { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+
+.form-grid { display: grid; gap: 12px; }
+.field { display: grid; gap: 6px; }
+.field label { color: var(--ink-2); font-size: 11px; font-weight: 800; }
+.field input, .field select, .field textarea { width: 100%; padding: 12px 13px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; outline: none; }
+.field textarea { min-height: 92px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--mint-dark); box-shadow: 0 0 0 3px rgba(115,224,189,.28); }
+.form-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.helper { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+
+.auth-wrap { display: grid; min-height: calc(100vh - 78px); place-items: center; padding: 28px 0 100px; }
+.auth-card { width: min(520px, 100%); padding: 24px; }
+.auth-card h1 { margin: 8px 0 10px; font-size: 34px; letter-spacing: -.06em; }
+.auth-switch { display: flex; gap: 5px; padding: 4px; margin: 20px 0; background: var(--paper-2); border-radius: 12px; }
+.auth-switch button { flex: 1; min-height: 36px; color: var(--muted); background: transparent; border-radius: 9px; font-size: 11px; font-weight: 800; }
+.auth-switch button.active { color: var(--ink); background: var(--white); box-shadow: 0 4px 12px rgba(16,44,59,.06); }
+.demo-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 15px; }
+.demo-chip { padding: 7px 9px; color: var(--mint-dark); background: rgba(115,224,189,.16); border-radius: 8px; font-size: 10px; font-weight: 800; }
+
+.drawer-backdrop, .modal-backdrop { position: fixed; inset: 0; z-index: 80; display: grid; align-items: end; background: rgba(16,44,59,.32); backdrop-filter: blur(5px); }
+.drawer, .modal { width: 100%; padding: 20px; background: var(--paper); border-radius: 24px 24px 0 0; box-shadow: 0 -15px 50px rgba(16,44,59,.22); animation: rise .2s ease-out; }
+.drawer { display: grid; gap: 8px; }
+.drawer a, .drawer button { display: flex; align-items: center; gap: 10px; min-height: 45px; padding: 0 12px; color: var(--ink); background: var(--white); border-radius: 11px; text-align: left; font-size: 13px; font-weight: 800; }
+.drawer-close { margin-left: auto; color: var(--muted) !important; background: transparent !important; }
+.modal { max-height: 92vh; overflow: auto; }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.modal-head h2 { margin: 0; font-size: 22px; letter-spacing: -.045em; }
+.close-button { width: 34px; height: 34px; color: var(--muted); background: var(--paper-2); border-radius: 50%; }
+
+.toast { position: fixed; right: 18px; bottom: 88px; z-index: 120; max-width: min(340px, calc(100% - 36px)); padding: 12px 14px; color: var(--white); background: var(--ink); border-radius: 11px; box-shadow: var(--shadow); font-size: 12px; font-weight: 700; animation: rise .2s ease-out; }
+.bottom-nav { position: fixed; right: 20px; bottom: 20px; left: 20px; z-index: 70; display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.45); border-radius: 50px; box-shadow: 0 12px 30px rgba(16,44,59,.18); backdrop-filter: blur(12px); }
+.bottom-nav button { display: grid; place-items: center; gap: 2px; min-width: 0; min-height: 49px; color: var(--ink); background: transparent; border-radius: 40px; font-size: 17px; }
+.bottom-nav button span { max-width: 100%; overflow: hidden; color: var(--ink-2); font-size: 8px; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
+.bottom-nav button.active { background: var(--mint); box-shadow: 0 6px 16px rgba(43,155,121,.22); }
+
+.switch { position: relative; display: inline-flex; align-items: center; gap: 9px; color: var(--ink-2); font-size: 12px; font-weight: 800; }
+.switch input { position: absolute; opacity: 0; pointer-events: none; }
+.switch-track { position: relative; width: 42px; height: 24px; padding: 3px; background: #c9d2d0; border-radius: 999px; transition: background .18s ease; }
+.switch-track::after { display: block; width: 18px; height: 18px; background: var(--white); border-radius: 50%; content: ""; transition: transform .18s ease; }
+.switch input:checked + .switch-track { background: var(--mint-dark); }
+.switch input:checked + .switch-track::after { transform: translateX(18px); }
+
+.empty { padding: 30px 18px; color: var(--muted); background: var(--paper-2); border-radius: var(--radius-md); text-align: center; }
+.error-banner { padding: 12px 14px; color: #8b302b; background: #fff0ef; border: 1px solid rgba(228,111,99,.25); border-radius: 11px; font-size: 12px; }
+.badge { display: inline-flex; align-items: center; width: fit-content; padding: 6px 9px; color: var(--ink); background: var(--mint); border-radius: 999px; font-size: 10px; font-weight: 900; }
+.footer { padding: 35px 18px 95px; color: var(--muted); text-align: center; font-size: 11px; }
+.footer strong { color: var(--ink); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; transition-duration: .001ms !important; } }
+@media (min-width: 769px) {
+  .page { padding-top: 48px; padding-bottom: 50px; }
+  .hero { grid-template-columns: minmax(0, 1.5fr) minmax(300px, .8fr); align-items: end; min-height: 345px; }
+  .hero-aside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feed-grid.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .feed-grid.two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .split { grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); align-items: start; }
+  .desktop-nav { display: flex; }
+  .desktop-menu-button { display: inline-grid; }
+  .header-user { display: inline-flex; }
+  .bottom-nav { display: none; }
+  .drawer-backdrop { align-items: start; justify-items: end; }
+  .drawer { width: 320px; min-height: 100%; border-radius: 24px 0 0 24px; animation: slide .2s ease-out; }
+  .modal-backdrop { align-items: center; justify-items: center; padding: 20px; }
+  .modal { width: min(560px, 100%); border-radius: 24px; }
+  .footer { padding-bottom: 35px; }
+}
+@keyframes slide { from { opacity: 0; transform: translateX(15px); } to { opacity: 1; transform: translateX(0); } }
+
+    </style>
+  </head>
+  <body>
+    <div id="app" aria-live="polite"></div>
+    <noscript>
+      <main class="noscript"><h1>Private Job</h1><p>Please enable JavaScript to use the portal.</p></main>
+    </noscript>
+    <script>
+const APP_KEY = 'private-job-demo-v1';
+const BRAND = 'Private Job';
+const SHORT_BRAND = 'Pvt Job';
+const STATIC_BASE = window.location.pathname.endsWith('/') ? window.location.pathname : `${window.location.pathname.split('/').slice(0, -1).join('/')}/`;
+const PUBLIC_ORIGIN = `${window.location.origin}${STATIC_BASE}`.replace(/\/$/, '');
+
+const seed = {
+  inviteCodes: [
+    { code: 'INV-4821', status: 'Unused', createdAt: '2026-12-01T10:00:00.000Z' },
+    { code: 'INV-7394', status: 'Unused', createdAt: '2026-12-03T10:00:00.000Z' }
+  ],
+  users: [
+    { id: 'admin-1', role: 'admin', name: 'Super Admin', email: 'admin@pvtjob.demo', password: 'admin-demo' },
+    { id: 'hr-1001', role: 'hr', hrId: 'HR-1001', name: 'Ananya Mehta', email: 'ananya@pvtjob.demo', password: 'hr-demo', rating: 5, engagementMinutes: 1840, createdAt: '2024-02-03T09:00:00.000Z', verified: true, openForRoles: true, photo: 'AM' },
+    { id: 'hr-1002', role: 'hr', hrId: 'HR-1002', name: 'Rohit Verma', email: 'rohit@pvtjob.demo', password: 'hr-demo', rating: 5, engagementMinutes: 1410, createdAt: '2024-01-12T09:00:00.000Z', verified: true, openForRoles: false, photo: 'RV' },
+    { id: 'hr-1003', role: 'hr', hrId: 'HR-1003', name: 'Kavya Nair', email: 'kavya@pvtjob.demo', password: 'hr-demo', rating: 4, engagementMinutes: 2120, createdAt: '2023-10-24T09:00:00.000Z', verified: true, openForRoles: true, photo: 'KN' },
+    { id: 'hr-1004', role: 'hr', hrId: 'HR-1004', name: 'Imran Khan', email: 'imran@pvtjob.demo', password: 'hr-demo', rating: 4, engagementMinutes: 970, createdAt: '2024-06-22T09:00:00.000Z', verified: true, openForRoles: false, photo: 'IK' },
+    { id: 'hr-1005', role: 'hr', hrId: 'HR-1005', name: 'Pooja Shah', email: 'pooja@pvtjob.demo', password: 'hr-demo', rating: 3, engagementMinutes: 1540, createdAt: '2023-04-09T09:00:00.000Z', verified: false, openForRoles: false, photo: 'PS' },
+    { id: 'hr-1006', role: 'hr', hrId: 'HR-1006', name: 'Siddharth Rao', email: 'sid@pvtjob.demo', password: 'hr-demo', rating: 2, engagementMinutes: 860, createdAt: '2025-01-18T09:00:00.000Z', verified: true, openForRoles: true, photo: 'SR' }
+  ],
+  jobs: [
+    { id: 'job-1', title: 'Area Sales Manager', company: 'Northstar Consumer', location: 'Delhi NCR', type: 'Full-time', salary: '₹7–10 LPA', hrId: 'HR-1001', postedAt: '2026-12-08T08:00:00.000Z', tags: ['Field sales', 'FMCG'] },
+    { id: 'job-2', title: 'Product Support Lead', company: 'Orbit Fintech', location: 'Bengaluru', type: 'Full-time', salary: '₹9–13 LPA', hrId: 'HR-1002', postedAt: '2026-12-07T08:00:00.000Z', tags: ['SaaS', 'Customer success'] },
+    { id: 'job-3', title: 'Warehouse Operations Manager', company: 'Fastlane Logistics', location: 'Pune', type: 'Full-time', salary: '₹6–9 LPA', hrId: 'HR-1003', postedAt: '2026-12-05T08:00:00.000Z', tags: ['Operations', 'Supply chain'] },
+    { id: 'job-4', title: 'Inside Sales Executive', company: 'Brightworks Retail', location: 'Mumbai', type: 'Hybrid', salary: '₹4–7 LPA', hrId: 'HR-1004', postedAt: '2026-12-03T08:00:00.000Z', tags: ['B2B', 'Inside sales'] }
+  ],
+  inquiries: []
+};
+
+const state = {
+  store: null,
+  route: 'home',
+  profileId: null,
+  authMode: 'login',
+  modal: null,
+  drawer: false,
+  toast: null,
+  toastTimer: null
+};
+
+const app = document.querySelector('#app');
+
+function clone(value) { return JSON.parse(JSON.stringify(value)); }
+function escapeHtml(value) { return String(value ?? '').replace(/[&<>'"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[c])); }
+function initials(name) { return String(name).split(' ').map(part => part[0]).join('').slice(0, 2).toUpperCase(); }
+function stars(rating) { return `${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}`; }
+function formatMinutes(minutes) { return minutes >= 60 ? `${(minutes / 60).toFixed(1)} hrs` : `${minutes} mins`; }
+function formatDate(date) { return new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(date)); }
+function currentUser() { return state.store.users.find(user => user.id === state.store.session?.userId) || null; }
+function hrById(hrId) { return state.store.users.find(user => user.role === 'hr' && user.hrId === hrId); }
+function sortedHrs() { return state.store.users.filter(user => user.role === 'hr').sort((a, b) => b.rating - a.rating || b.engagementMinutes - a.engagementMinutes || new Date(a.createdAt) - new Date(b.createdAt)); }
+function sortedJobs() { return state.store.jobs.map(job => ({ ...job, hr: hrById(job.hrId) })).sort((a, b) => b.hr.rating - a.hr.rating || b.hr.engagementMinutes - a.hr.engagementMinutes || new Date(a.hr.createdAt) - new Date(b.hr.createdAt)); }
+function persist() { localStorage.setItem(APP_KEY, JSON.stringify(state.store)); }
+function showToast(message) { clearTimeout(state.toastTimer); state.toast = message; render(); state.toastTimer = setTimeout(() => { state.toast = null; render(); }, 3000); }
+function loadStore() {
+  try { state.store = JSON.parse(localStorage.getItem(APP_KEY)) || clone(seed); } catch { state.store = clone(seed); }
+  if (!state.store.session) state.store.session = null;
+}
+function setHash(route, profileId = null) {
+  const hash = profileId ? `#/profile/${encodeURIComponent(profileId)}` : `#/${route === 'home' ? '' : route}`;
+  if (window.location.hash !== hash) window.location.hash = hash; else { state.route = route; state.profileId = profileId; render(); }
+}
+function readHash() {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  if (raw.startsWith('profile/')) { state.route = 'profile'; state.profileId = decodeURIComponent(raw.split('/')[1] || 'HR-1001'); return; }
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  if (!raw && path.startsWith('profile/')) { state.route = 'profile'; state.profileId = decodeURIComponent(path.split('/')[1] || 'HR-1001'); return; }
+  const knownPath = new Set(['', 'jobs', 'hr-directory', 'dashboard', 'admin']);
+  state.route = raw || (knownPath.has(path) ? path : 'home');
+  state.profileId = null;
+}
+function navItems() {
+  const user = currentUser();
+  const dashboard = user?.role === 'admin' ? 'Admin' : user?.role === 'hr' ? 'Dashboard' : 'Sign in';
+  return [
+    { route: 'home', icon: '⌂', label: 'Home' },
+    { route: 'hr-directory', icon: '✦', label: 'HRs' },
+    { route: 'jobs', icon: '▤', label: 'Jobs' },
+    { route: user?.role === 'hr' ? 'dashboard' : 'auth', icon: user?.role === 'hr' ? '◉' : '↗', label: dashboard },
+    { route: 'profile', icon: '◎', label: user?.role === 'hr' ? 'My card' : 'About' }
+  ];
+}
+function navigate(route) {
+  state.drawer = false;
+  if (route === 'auth') { state.modal = 'auth'; state.authMode = 'login'; render(); return; }
+  if (route === 'profile') { const user = currentUser(); setHash('profile', user?.hrId || 'HR-1001'); return; }
+  setHash(route);
+}
+
+function layout(content) {
+  const user = currentUser();
+  const active = state.route;
+  return `<div class="app-shell">
+    <header class="topbar">
+      <button class="brand" data-action="navigate" data-route="home" aria-label="Go to Private Job home">
+        <span class="brand-mark">PJ</span><span class="brand-copy"><span class="brand-name">${BRAND}</span><span class="brand-tag">${SHORT_BRAND}</span></span>
+      </button>
+      <nav class="desktop-nav" aria-label="Desktop navigation">
+        <button class="nav-link ${active === 'home' ? 'active' : ''}" data-action="navigate" data-route="home">Home</button>
+        <button class="nav-link ${active === 'hr-directory' ? 'active' : ''}" data-action="navigate" data-route="hr-directory">HR directory</button>
+        <button class="nav-link ${active === 'jobs' ? 'active' : ''}" data-action="navigate" data-route="jobs">Private jobs</button>
+        ${user?.role === 'hr' ? `<button class="nav-link ${active === 'dashboard' ? 'active' : ''}" data-action="navigate" data-route="dashboard">Dashboard</button>` : ''}
+        ${user?.role === 'admin' ? `<button class="nav-link ${active === 'admin' ? 'active' : ''}" data-action="navigate" data-route="admin">Super Admin</button>` : ''}
+      </nav>
+      <div class="top-actions"><span class="header-user">${user ? `Signed in as <strong>${escapeHtml(user.name)}</strong>` : 'Verified hiring network'}</span><button class="icon-button desktop-menu-button" data-action="toggle-drawer" aria-label="Open menu">☰</button></div>
+    </header>
+    ${content}
+    <footer class="footer"><strong>${BRAND}</strong> · The faster route to trusted private-sector hiring.<br />Built for India with the ${SHORT_BRAND} promise: clear IDs, clear signals.</footer>
+    <nav class="bottom-nav" aria-label="Mobile navigation">${navItems().map(item => `<button class="${(active === item.route || (item.route === 'auth' && state.modal === 'auth')) ? 'active' : ''}" data-action="navigate" data-route="${item.route}"><b>${item.icon}</b><span>${item.label}</span></button>`).join('')}</nav>
+    ${state.drawer ? drawer() : ''}
+    ${state.modal ? modal() : ''}
+    ${state.toast ? `<div class="toast" role="status">${escapeHtml(state.toast)}</div>` : ''}
+  </div>`;
+}
+function drawer() {
+  const user = currentUser();
+  return `<div class="drawer-backdrop" data-action="close-drawer"><aside class="drawer" data-stop-click="true"><button class="drawer-close" data-action="close-drawer">Close ×</button><span class="eyebrow">${SHORT_BRAND} menu</span><button data-action="navigate" data-route="home">⌂ &nbsp; Home and top-rated HRs</button><button data-action="navigate" data-route="hr-directory">✦ &nbsp; Browse verified HRs</button><button data-action="navigate" data-route="jobs">▤ &nbsp; Explore private jobs</button>${user?.role === 'hr' ? '<button data-action="navigate" data-route="dashboard">◉ &nbsp; HR dashboard</button>' : ''}${user?.role === 'admin' ? '<button data-action="navigate" data-route="admin">⚙ &nbsp; Super Admin dashboard</button>' : ''}${user ? '<button data-action="signout">↪ &nbsp; Sign out</button>' : '<button data-action="open-auth">↗ &nbsp; Sign in or create account</button>'}</aside></div>`;
+}
+function modal() {
+  if (state.modal === 'auth') return authModal();
+  if (state.modal === 'inquiry') return inquiryModal();
+  return '';
+}
+
+function homeView() {
+  const hrs = sortedHrs();
+  const jobs = sortedJobs();
+  return layout(`<main class="page">
+    <section class="hero"><div><span class="hero-kicker">All-India hiring network · ${SHORT_BRAND}</span><h1>Find the recruiter who <em>moves first.</em></h1><p>Private Job puts verified HR recruiters, current private jobs, and clear hiring signals in one fast feed.</p><div class="hero-actions"><button class="button mint" data-action="navigate" data-route="hr-directory">Browse top HRs</button><button class="button secondary" data-action="navigate" data-route="jobs">See private jobs</button></div></div><div class="hero-aside"><div class="metric-card"><span class="metric-value">${hrs.length}+</span><span class="metric-label">HR profiles ranked by rating and active engagement</span></div><div class="metric-card"><span class="metric-value">${jobs.length}</span><span class="metric-label">Fresh roles with direct recruiter context</span></div></div></section>
+    <section class="section"><div class="section-heading"><div><h2>Top-rated HRs</h2><p>Rating first. Watch time next. Seniority breaks the tie.</p></div><button class="section-link" data-action="navigate" data-route="hr-directory">View directory →</button></div><div class="feed-grid three">${hrs.slice(0, 3).map(hrCard).join('')}</div></section>
+    <section class="section"><div class="section-heading"><div><h2>Roles moving now</h2><p>Jobs inherit the ranking of the HR leading them.</p></div><button class="section-link" data-action="navigate" data-route="jobs">All jobs →</button></div><div class="feed-grid two">${jobs.slice(0, 4).map(jobCard).join('')}</div></section>
+  </main>`);
+}
+function hrCard(hr) {
+  return `<article class="hr-card"><div class="hr-card-top"><div class="person"><div class="avatar">${escapeHtml(hr.photo || initials(hr.name))}</div><div><h3>${escapeHtml(hr.name)}</h3><div class="person-meta"><span class="badge">${escapeHtml(hr.hrId)}</span>${hr.verified ? '<span class="verified">Verified HR</span>' : '<span>Profile under review</span>'}</div></div></div><span class="rating" title="${hr.rating} out of 5 stars">${stars(hr.rating)}</span></div><div class="rank-note">Rank signal: <strong>${formatMinutes(hr.engagementMinutes)}</strong> active watch time · account since ${formatDate(hr.createdAt)}.</div><div class="card-actions"><button class="button compact" data-action="view-profile" data-hr-id="${hr.hrId}">View profile</button><button class="button compact secondary" data-action="open-inquiry" data-hr-id="${hr.hrId}">Hire through me</button></div></article>`;
+}
+function jobCard(job) {
+  return `<article class="job-card"><div class="job-top"><div><h3>${escapeHtml(job.title)}</h3><div class="job-company">${escapeHtml(job.company)} · ${escapeHtml(job.location)}</div></div><span class="rating">${stars(job.hr.rating)}</span></div><div class="job-tags">${job.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}<span class="tag mint">${escapeHtml(job.hr.hrId)}</span></div><div class="job-footer"><div><div class="job-pay">${escapeHtml(job.salary)}</div><div class="job-meta">${escapeHtml(job.type)} · posted ${formatDate(job.postedAt)}</div></div><button class="button compact secondary" data-action="view-profile" data-hr-id="${job.hr.hrId}">Meet HR</button></div></article>`;
+}
+function directoryView() { return layout(`<main class="page"><section class="dashboard-head"><div><span class="eyebrow">Ranked directory</span><h1>People behind the roles.</h1><p>Every profile is sorted by rating, then active watch time, then the older HR account. The order stays explainable.</p></div><span class="badge">${sortedHrs().length} HRs live</span></section><div class="feed-grid two">${sortedHrs().map(hrCard).join('')}</div></main>`); }
+function jobsView() { return layout(`<main class="page"><section class="dashboard-head"><div><span class="eyebrow">Private jobs</span><h1>Roles with a recruiter you can reach.</h1><p>Job listings follow the same transparent HR ranking logic, so strong hiring signals stay visible.</p></div><button class="button mint" data-action="open-auth">Create your account</button></section><div class="feed-grid two">${sortedJobs().map(jobCard).join('')}</div></main>`); }
+function profileView() {
+  const hr = hrById(state.profileId) || sortedHrs()[0];
+  const jobs = state.store.jobs.filter(job => job.hrId === hr.hrId);
+  const viewer = currentUser();
+  const companyVisibility = viewer?.role === 'company' && viewer.verified ? `<div class="rank-note">Corporate visibility: <strong>${hr.openForRoles ? 'Open for HR Roles' : 'Not currently open for HR roles'}</strong>. This signal is shown only to verified corporate employers.</div>` : '';
+  return layout(`<main class="page page-narrow"><section class="panel"><div class="dashboard-head"><div class="person"><div class="avatar">${escapeHtml(hr.photo || initials(hr.name))}</div><div><span class="eyebrow">Public HR profile</span><h1>${escapeHtml(hr.name)}</h1><div class="person-meta"><span class="badge">${escapeHtml(hr.hrId)}</span>${hr.verified ? '<span class="verified">Verified HR</span>' : '<span>Profile under review</span>'}</div></div></div><span class="rating">${stars(hr.rating)}</span></div><div class="rank-note">${hr.rating}★ profile · ${formatMinutes(hr.engagementMinutes)} active watch time · senior account since ${formatDate(hr.createdAt)}.</div>${companyVisibility}<div class="hero-actions"><button class="button mint" data-action="download-card" data-hr-id="${hr.hrId}">Download My Hiring Card</button><button class="button secondary" data-action="open-inquiry" data-hr-id="${hr.hrId}">Hire Through Me (For Companies)</button></div></section><section class="section"><div class="section-heading"><div><h2>Roles led by ${escapeHtml(hr.name.split(' ')[0])}</h2><p>Direct openings with the HR ID attached.</p></div></div><div class="feed-grid">${jobs.length ? jobs.map(jobCard).join('') : '<div class="empty">No current roles listed. Companies can still send a hiring brief.</div>'}</div></section></main>`);
+}
+function authModal() {
+  const signup = state.authMode === 'signup';
+  return `<div class="modal-backdrop" data-action="close-modal"><section class="modal auth-card" data-stop-click="true"><div class="modal-head"><div><span class="eyebrow">${SHORT_BRAND} access</span><h2>${signup ? 'Join as an HR recruiter' : 'Sign in to Private Job'}</h2></div><button class="close-button" data-action="close-modal">×</button></div><div class="auth-switch"><button class="${!signup ? 'active' : ''}" data-action="auth-mode" data-mode="login">Sign in</button><button class="${signup ? 'active' : ''}" data-action="auth-mode" data-mode="signup">New HR signup</button></div>${signup ? `<form class="form-grid" data-form="hr-signup"><div class="form-grid two"><div class="field"><label for="signup-name">Full name</label><input id="signup-name" name="name" required placeholder="Aarav Sharma" /></div><div class="field"><label for="signup-phone">Phone</label><input id="signup-phone" name="phone" required placeholder="+91 98…" /></div></div><div class="field"><label for="signup-email">Email</label><input id="signup-email" name="email" type="email" required placeholder="you@company.com" /></div><div class="form-grid two"><div class="field"><label for="signup-password">Password</label><input id="signup-password" name="password" type="password" minlength="6" required placeholder="6+ characters" /></div><div class="field"><label for="signup-code">One-time HR invite code</label><input id="signup-code" name="code" required placeholder="INV-####" /></div></div><p class="helper">A valid unused code is required once. Your permanent HR ID is assigned automatically after registration.</p><button class="button mint full">Create HR account</button></form>` : `<form class="form-grid" data-form="login"><div class="field"><label for="login-email">Email or HR ID</label><input id="login-email" name="email" required placeholder="ananya@pvtjob.demo or HR-1001" /></div><div class="field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" required placeholder="Your password" /></div><button class="button full">Sign in</button><p class="helper">Existing HRs sign in directly with email and password. No invite code is requested again.</p></form><div class="demo-strip"><button class="demo-chip" data-action="demo-login" data-demo="candidate">Demo candidate</button><button class="demo-chip" data-action="demo-login" data-demo="company">Demo verified company</button><button class="demo-chip" data-action="demo-login" data-demo="hr">Demo HR</button><button class="demo-chip" data-action="demo-login" data-demo="admin">Demo Super Admin</button></div>`}</section></div>`;
+}
+function inquiryModal() {
+  const hr = hrById(state.profileId) || sortedHrs()[0];
+  return `<div class="modal-backdrop" data-action="close-modal"><section class="modal" data-stop-click="true"><div class="modal-head"><div><span class="eyebrow">For companies</span><h2>Hire through ${escapeHtml(hr.name)}</h2></div><button class="close-button" data-action="close-modal">×</button></div><p class="helper">Send a short brief to ${escapeHtml(hr.hrId)}. A Private Job follow-up can coordinate bulk recruitment.</p><form class="form-grid" data-form="inquiry" data-hr-id="${escapeHtml(hr.hrId)}"><div class="form-grid two"><div class="field"><label for="company-name">Company name</label><input id="company-name" name="company" required placeholder="Your company" /></div><div class="field"><label for="company-contact">Work email</label><input id="company-contact" name="contact" type="email" required placeholder="name@company.com" /></div></div><div class="field"><label for="hiring-brief">Hiring brief</label><textarea id="hiring-brief" name="brief" required placeholder="Roles, headcount, location, and timeline"></textarea></div><button class="button mint full">Send hiring inquiry</button></form></section></div>`;
+}
+function hrDashboard() {
+  const user = currentUser();
+  const myJobs = state.store.jobs.filter(job => job.hrId === user.hrId);
+  return layout(`<main class="page"><section class="dashboard-head"><div><span class="eyebrow">Private HR workspace</span><h1>Good to see you, ${escapeHtml(user.name.split(' ')[0])}.</h1><p>Your public profile is ranked by ${user.rating}★, active engagement, and account seniority. Keep your signal current.</p></div><span class="badge">${escapeHtml(user.hrId)}</span></section><div class="split"><section class="panel"><div class="section-heading"><div><h2>Profile controls</h2><p>Visible to verified corporate employers only.</p></div><span class="verified">Verified HR</span></div><div class="list"><div class="list-row"><div class="list-row-copy"><strong>Open for HR Roles</strong><span>Let verified corporate employers know you are open to HR opportunities.</span></div><label class="switch"><input type="checkbox" data-action="toggle-open-roles" ${user.openForRoles ? 'checked' : ''} /><span class="switch-track"></span></label></div><div class="list-row"><div class="list-row-copy"><strong>Public rating</strong><span>${stars(user.rating)} · ranking tier ${user.rating}★</span></div><strong>${user.rating}.0</strong></div><div class="list-row"><div class="list-row-copy"><strong>Active watch time</strong><span>Feeds the engagement tie-breaker.</span></div><strong>${formatMinutes(user.engagementMinutes)}</strong></div></div><div class="hero-actions"><button class="button mint" data-action="download-card" data-hr-id="${user.hrId}">Download My Hiring Card</button><button class="button secondary" data-action="view-profile" data-hr-id="${user.hrId}">View public profile</button></div></section><section class="panel"><div class="section-heading"><div><h2>Your live roles</h2><p>HR ID is included on every job card.</p></div></div>${myJobs.length ? `<div class="list">${myJobs.map(job => `<div class="list-row"><div class="list-row-copy"><strong>${escapeHtml(job.title)}</strong><span>${escapeHtml(job.company)} · ${escapeHtml(job.location)}</span></div><span class="tag mint">${escapeHtml(user.hrId)}</span></div>`).join('')}</div>` : '<div class="empty">No roles yet. Your next listing will appear here.</div>'}</section></div></main>`);
+}
+function adminDashboard() {
+  const unused = state.store.inviteCodes.filter(code => code.status === 'Unused');
+  const used = state.store.inviteCodes.filter(code => code.status === 'Used');
+  return layout(`<main class="page"><section class="dashboard-head"><div><span class="eyebrow">Control room</span><h1>Super Admin dashboard.</h1><p>Issue one-time HR access codes, track their status, and keep recruiter onboarding accountable.</p></div><span class="badge">${unused.length} unused</span></section><div class="split"><section class="panel"><div class="section-heading"><div><h2>HR invite codes</h2><p>Codes are single-use and become Used at completed signup.</p></div><button class="button mint compact" data-action="generate-code">Generate HR Invite Code</button></div><div class="stat-row"><div class="stat"><strong>${unused.length}</strong><span>Unused codes</span></div><div class="stat"><strong>${used.length}</strong><span>Used codes</span></div></div><div class="list">${state.store.inviteCodes.slice().reverse().map(code => `<div class="list-row"><div class="list-row-copy"><strong>${escapeHtml(code.code)}</strong><span>Created ${formatDate(code.createdAt)}</span></div><span class="tag ${code.status === 'Unused' ? 'mint' : ''}">${code.status}</span></div>`).join('')}</div></section><section class="panel"><div class="section-heading"><div><h2>Portal health</h2><p>Simple signals for the Super Admin.</p></div></div><div class="stat-row"><div class="stat"><strong>${state.store.users.filter(u => u.role === 'hr').length}</strong><span>HR profiles</span></div><div class="stat"><strong>${state.store.jobs.length}</strong><span>Live jobs</span></div></div><div class="list"><div class="list-row"><div class="list-row-copy"><strong>Brand</strong><span>${BRAND} · ${SHORT_BRAND}</span></div><span class="verified">Active</span></div><div class="list-row"><div class="list-row-copy"><strong>Ranking</strong><span>Rating → engagement → seniority</span></div><span class="verified">Live</span></div><div class="list-row"><div class="list-row-copy"><strong>Inquiry leads</strong><span>Company briefs captured</span></div><strong>${state.store.inquiries.length}</strong></div></div></section></div></main>`);
+}
+function authPage() { return layout(`<main class="page auth-wrap"><section class="auth-card"><span class="eyebrow">${SHORT_BRAND} access</span><h1>Enter the network.</h1><p class="helper">Sign in as an existing HR, Candidate, Company, or Super Admin. New HRs need a one-time invite code.</p><div class="auth-switch"><button class="active" data-action="demo-login" data-demo="candidate">Candidate demo</button><button data-action="open-auth">Sign in / sign up</button></div><button class="button mint full" data-action="demo-login" data-demo="candidate">Continue as candidate</button></section></main>`); }
+function renderContent() {
+  const user = currentUser();
+  if (state.route === 'hr-directory') return directoryView();
+  if (state.route === 'jobs') return jobsView();
+  if (state.route === 'profile') return profileView();
+  if (state.route === 'dashboard' && user?.role === 'hr') return hrDashboard();
+  if (state.route === 'admin' && user?.role === 'admin') return adminDashboard();
+  if (state.route === 'auth') return authPage();
+  return homeView();
+}
+function render() { app.innerHTML = renderContent(); }
+
+function nextHrId() {
+  const ids = state.store.users.filter(user => user.role === 'hr').map(user => Number(String(user.hrId || '').replace('HR-', ''))).filter(Boolean);
+  return `HR-${Math.max(1000, ...ids) + 1}`;
+}
+function createInviteCode() {
+  let code = '';
+  do { code = `INV-${Math.floor(1000 + Math.random() * 9000)}`; } while (state.store.inviteCodes.some(item => item.code === code));
+  state.store.inviteCodes.push({ code, status: 'Unused', createdAt: new Date().toISOString() });
+  persist(); showToast(`${code} created and ready for one HR signup.`);
+}
+function login(email, password) {
+  const normalized = email.trim().toLowerCase();
+  const user = state.store.users.find(item => (item.email.toLowerCase() === normalized || item.hrId?.toLowerCase() === normalized) && item.password === password);
+  if (!user) { showToast('Sign in details did not match a Private Job account.'); return; }
+  state.store.session = { userId: user.id }; persist(); state.modal = null; setHash(user.role === 'admin' ? 'admin' : user.role === 'hr' ? 'dashboard' : 'home'); showToast(`Signed in as ${user.name}.`);
+}
+function signupHr(form) {
+  const values = Object.fromEntries(new FormData(form).entries());
+  const invite = state.store.inviteCodes.find(item => item.code.toUpperCase() === values.code.trim().toUpperCase() && item.status === 'Unused');
+  if (!invite) { showToast('That HR invite code is invalid or already used.'); return; }
+  if (state.store.users.some(user => user.email.toLowerCase() === values.email.trim().toLowerCase())) { showToast('An account already uses that email.'); return; }
+  const hrId = nextHrId();
+  const user = { id: `hr-${hrId.slice(3)}`, role: 'hr', hrId, name: values.name.trim(), phone: values.phone.trim(), email: values.email.trim().toLowerCase(), password: values.password, rating: 3, engagementMinutes: 0, createdAt: new Date().toISOString(), verified: false, openForRoles: false, photo: initials(values.name) };
+  invite.status = 'Used'; invite.usedAt = new Date().toISOString(); invite.usedBy = hrId; state.store.users.push(user); state.store.session = { userId: user.id }; persist(); state.modal = null; setHash('dashboard'); showToast(`Account created. Your permanent HR ID is ${hrId}.`);
+}
+function loginDemo(role) {
+  const user = role === 'admin' ? state.store.users.find(item => item.role === 'admin') : role === 'hr' ? state.store.users.find(item => item.hrId === 'HR-1001') : role === 'company' ? { id: 'company-demo', role: 'company', name: 'Demo Corporate Employer', email: 'company@pvtjob.demo', verified: true } : { id: 'candidate-demo', role: 'candidate', name: 'Demo Candidate', email: 'candidate@pvtjob.demo' };
+  if (!state.store.users.some(item => item.id === user.id)) state.store.users.push(user);
+  state.store.session = { userId: user.id }; persist(); state.modal = null; setHash(role === 'admin' ? 'admin' : role === 'hr' ? 'dashboard' : 'home'); showToast(`Demo ${role} session started.`);
+}
+function downloadHiringCard(hrId) {
+  const hr = hrById(hrId); if (!hr) return;
+  const canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 700; const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#102c3b'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.fillStyle = '#73e0bd'; ctx.fillRect(0, 0, 1200, 16);
+  ctx.fillStyle = '#f6f7f2'; ctx.font = '900 28px Arial'; ctx.fillText(BRAND, 72, 92); ctx.fillStyle = '#73e0bd'; ctx.font = '700 15px Arial'; ctx.fillText(SHORT_BRAND.toUpperCase(), 72, 119);
+  ctx.fillStyle = '#73e0bd'; ctx.beginPath(); ctx.arc(154, 308, 108, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#102c3b'; ctx.font = '900 60px Arial'; ctx.textAlign = 'center'; ctx.fillText(hr.photo || initials(hr.name), 154, 329); ctx.textAlign = 'left';
+  ctx.fillStyle = '#f6f7f2'; ctx.font = '900 54px Arial'; ctx.fillText(hr.name, 315, 258); ctx.fillStyle = '#73e0bd'; ctx.font = '800 28px Arial'; ctx.fillText(hr.hrId, 315, 310); ctx.fillStyle = '#f6b95b'; ctx.font = '700 27px Arial'; ctx.fillText(`${stars(hr.rating)}  ${hr.rating}.0 rating`, 315, 363); ctx.fillStyle = '#c7d8d6'; ctx.font = '500 18px Arial'; ctx.fillText('Verified HR recruiter on Private Job', 315, 407); ctx.fillStyle = '#c7d8d6'; ctx.font = '500 15px Arial'; ctx.fillText('Scan to open this public hiring profile', 824, 170);
+  const profileUrl = `${PUBLIC_ORIGIN}/#/profile/${encodeURIComponent(hr.hrId)}`;
+  drawQr(ctx, 850, 210, 250, profileUrl, () => { ctx.fillStyle = '#c7d8d6'; ctx.font = '500 14px Arial'; ctx.fillText('Private Job · trusted hiring, faster', 72, 625); const link = document.createElement('a'); link.download = `${hr.hrId}-private-job-card.png`; try { link.href = canvas.toDataURL('image/png'); link.click(); showToast('Hiring card downloaded as a PNG.'); } catch { showToast('The card was prepared, but this browser blocked the QR image download.'); } });
+}
+function drawQr(ctx, x, y, size, value, done) {
+  const qr = new Image(); qr.crossOrigin = 'anonymous';
+  qr.onload = () => { ctx.fillStyle = '#fff'; ctx.fillRect(x - 12, y - 12, size + 24, size + 24); ctx.drawImage(qr, x, y, size, size); done(); };
+  qr.onerror = () => { drawQrPattern(ctx, x, y, size, value); done(); };
+  qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=0&data=${encodeURIComponent(value)}`;
+}
+function drawQrPattern(ctx, x, y, size, value) {
+  const cells = 25; const cell = size / cells; let hash = 0; for (let i = 0; i < value.length; i++) hash = ((hash << 5) - hash + value.charCodeAt(i)) | 0;
+  ctx.fillStyle = '#fff'; ctx.fillRect(x - 12, y - 12, size + 24, size + 24); ctx.fillStyle = '#102c3b';
+  const finder = (fx, fy) => { ctx.fillRect(x + fx * cell, y + fy * cell, 7 * cell, 7 * cell); ctx.fillStyle = '#fff'; ctx.fillRect(x + (fx + 1) * cell, y + (fy + 1) * cell, 5 * cell, 5 * cell); ctx.fillStyle = '#102c3b'; ctx.fillRect(x + (fx + 2) * cell, y + (fy + 2) * cell, 3 * cell, 3 * cell); };
+  finder(0, 0); finder(18, 0); finder(0, 18);
+  for (let row = 0; row < cells; row++) for (let col = 0; col < cells; col++) { const inFinder = (col < 8 && row < 8) || (col > 16 && row < 8) || (col < 8 && row > 16); if (!inFinder && ((Math.abs(Math.sin((row + 1) * (col + 3) + hash)) * 1000) % 7 < 3.3)) ctx.fillRect(x + col * cell, y + row * cell, cell, cell); }
+}
+function submitInquiry(form) { const values = Object.fromEntries(new FormData(form).entries()); state.store.inquiries.push({ ...values, hrId: form.dataset.hrId, createdAt: new Date().toISOString() }); persist(); state.modal = null; render(); showToast('Hiring brief sent. Private Job will route it to the HR.'); }
+
+app.addEventListener('click', event => {
+  const target = event.target.closest('[data-action]'); if (!target) return;
+  if (target.dataset.stopClick === 'true') return;
+  const action = target.dataset.action;
+  if (action === 'navigate') return navigate(target.dataset.route);
+  if (action === 'toggle-drawer') { state.drawer = true; render(); return; }
+  if (action === 'close-drawer') { state.drawer = false; render(); return; }
+  if (action === 'close-modal') { state.modal = null; render(); return; }
+  if (action === 'open-auth') { state.modal = 'auth'; state.authMode = 'login'; render(); return; }
+  if (action === 'auth-mode') { state.authMode = target.dataset.mode; render(); return; }
+  if (action === 'demo-login') return loginDemo(target.dataset.demo);
+  if (action === 'view-profile') return setHash('profile', target.dataset.hrId);
+  if (action === 'open-inquiry') { state.profileId = target.dataset.hrId; state.modal = 'inquiry'; render(); return; }
+  if (action === 'generate-code') return createInviteCode();
+  if (action === 'download-card') return downloadHiringCard(target.dataset.hrId);
+  if (action === 'signout') { state.store.session = null; persist(); state.drawer = false; setHash('home'); showToast('Signed out of Private Job.'); }
+});
+app.addEventListener('submit', event => { event.preventDefault(); const form = event.target; if (form.dataset.form === 'login') login(new FormData(form).get('email'), new FormData(form).get('password')); if (form.dataset.form === 'hr-signup') signupHr(form); if (form.dataset.form === 'inquiry') submitInquiry(form); });
+app.addEventListener('change', event => { if (event.target.dataset.action !== 'toggle-open-roles') return; const user = currentUser(); if (!user || user.role !== 'hr') return; user.openForRoles = event.target.checked; persist(); showToast(user.openForRoles ? 'Verified employers can now see you are open for HR roles.' : 'Open for HR Roles is now private.'); });
+window.addEventListener('hashchange', () => { readHash(); render(); });
+
+loadStore(); readHash(); render();
+
+    </script>
+  </body>
+</html>

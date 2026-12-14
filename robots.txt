@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://socicalsall30-a11y.github.io/private-job/sitemap.xml

@@ -69,7 +69,31 @@ a { color: inherit; text-decoration: none; }
 .section-link { color: var(--mint-dark); font-size: 12px; font-weight: 800; white-space: nowrap; }
 .subpage-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .back-button { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 9px; font-size: 11px; font-weight: 800; }
-.job-filters { margin: 18px 0 24px; }
+  .job-filters { margin: 12px auto 8px; width: min(1180px, calc(100% - 36px)); }
+  .compact-search { display: flex; align-items: center; gap: 8px; padding: 7px; background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 24px rgba(16,44,59,.08); }
+  .compact-search input { flex: 1; min-width: 0; padding: 9px 11px; color: var(--ink); background: transparent; border: 0; outline: 0; font-size: 13px; }
+  .compact-search input::placeholder { color: var(--muted); }
+  .filter-reveal { display: none; margin-top: 8px; }
+  .filter-reveal.open { display: block; animation: rise .22s ease-out; }
+  .filter-reveal > .filter-grid { min-height: 0; overflow: hidden; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0 2px; }
+  .clear-filter-button { align-self: end; }
+  .hr-quick-actions { display: grid; gap: 14px; margin: 4px 0 18px; padding: 18px; }
+  .hr-quick-actions h2 { margin: 4px 0; font-size: 20px; letter-spacing: -.04em; }
+  .hr-quick-actions .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+  .hr-login-prompt { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 18px; padding: 12px 15px; color: var(--ink-2); background: rgba(255,255,255,.72); border: 1px solid var(--line); border-radius: 13px; font-size: 12px; }
+  .updates-feed { display: grid; gap: 14px; }
+  .update-card { display: grid; gap: 12px; padding: 16px; background: rgba(255,255,255,.9); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+  .update-card p { margin: 0; color: var(--ink-2); line-height: 1.5; white-space: pre-wrap; }
+  .update-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .update-head strong, .update-head span, .update-head small { display: block; }
+  .update-head span, .update-head small { margin-top: 3px; color: var(--muted); font-size: 11px; }
+  .update-image { width: 100%; max-height: 360px; object-fit: cover; border-radius: 13px; border: 1px solid var(--line); }
+  .job-action-bar { flex-wrap: wrap; justify-content: flex-start; align-items: center; }
+  .job-action-bar .job-meta { margin-right: auto; }
+  .job-summary > div { display: grid; gap: 5px; }
+  .job-summary strong { font-size: 14px; }
+  .job-summary span { color: var(--muted); font-size: 11px; }
+  .job-top-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .filter-grid { grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr)); }
 .company-showcase { padding: 24px; background: linear-gradient(135deg, rgba(115,224,189,.18), rgba(246,185,91,.16)); border: 1px solid var(--line); border-radius: var(--radius-md); }
 .company-showcase h3 { margin: 15px 0 6px; font-size: 20px; letter-spacing: -.04em; }
@@ -164,10 +188,18 @@ a { color: inherit; text-decoration: none; }
 .close-button::before { content: "← Back"; font-size: 11px; font-weight: 800; }
 
 .toast { position: fixed; right: 18px; bottom: 88px; z-index: 120; max-width: min(340px, calc(100% - 36px)); padding: 12px 14px; color: var(--white); background: var(--ink); border-radius: 11px; box-shadow: var(--shadow); font-size: 12px; font-weight: 700; animation: rise .2s ease-out; }
+.identity-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; padding: 18px; color: #fff; background: linear-gradient(135deg, #1479d1, #22a6d5); border-radius: 18px; box-shadow: 0 12px 28px rgba(20,121,209,.22); }
+.identity-banner h1 { margin: 7px 0 2px; font-size: clamp(24px, 5vw, 34px); letter-spacing: -.055em; }
+.identity-banner p { margin: 0; color: rgba(255,255,255,.88); font-size: 12px; font-weight: 750; }
+.verified-user { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; color: #0c5ea5; background: #fff; border-radius: 999px; font-size: 11px; font-weight: 900; }
+.identity-id { flex: 0 0 auto; padding: 8px 10px; color: #07558f; background: #dff4ff; border-radius: 9px; font-size: 11px; font-weight: 900; }
 .bottom-nav { position: fixed; right: 20px; bottom: 20px; left: 20px; z-index: 70; display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px; background: rgba(255,255,255,.2); border: 1px solid rgba(255,255,255,.45); border-radius: 50px; box-shadow: 0 12px 30px rgba(16,44,59,.18); backdrop-filter: blur(12px); }
 .bottom-nav button { display: grid; place-items: center; gap: 2px; min-width: 0; min-height: 49px; color: var(--ink); background: transparent; border-radius: 40px; font-size: 17px; }
 .bottom-nav button span { max-width: 100%; overflow: hidden; color: var(--ink-2); font-size: 8px; font-weight: 850; text-overflow: ellipsis; white-space: nowrap; }
 .bottom-nav button.active { background: var(--mint); box-shadow: 0 6px 16px rgba(43,155,121,.22); }
+.bottom-nav button.logged-in-admin { color: #fff; background: #1976d2; box-shadow: 0 6px 16px rgba(25,118,210,.28); }
+.bottom-nav button.logged-in-admin span { color: #fff; }
+.bottom-nav button.logged-in-admin.active { background: #1565c0; }
 
 .switch { position: relative; display: inline-flex; align-items: center; gap: 9px; color: var(--ink-2); font-size: 12px; font-weight: 800; }
 .switch input { position: absolute; opacity: 0; pointer-events: none; }
@@ -203,7 +235,11 @@ a { color: inherit; text-decoration: none; }
   .footer { padding-bottom: 35px; }
 }
 @media (max-width: 768px) {
-  .filter-grid, .form-grid.two { grid-template-columns: 1fr; }
+  .filter-grid, .form-grid.two, .filter-reveal > .filter-grid { grid-template-columns: 1fr; }
+  .compact-search .button { white-space: nowrap; }
+  .job-card { padding: 14px; border-radius: 18px; }
+  .job-action-bar .job-meta { width: 100%; margin-right: 0; }
+  .hr-login-prompt { align-items: flex-start; flex-direction: column; }
   .token-row { align-items: flex-start; }
   .token-actions { flex-wrap: wrap; justify-content: flex-end; }
 }
@@ -246,13 +282,8 @@ a { color: inherit; text-decoration: none; }
 .tap-feedback { transform: scale(.96); box-shadow: 0 0 0 4px rgba(115,224,189,.3); }
 @media (max-width: 520px) { .role-grid { grid-template-columns: 1fr; } .role-card { min-height: 140px; } }
 
-.live-badge { color:#c73737; font-size:10px; font-weight:900; animation:live-pulse 1.6s ease-in-out infinite; }
-.social-links { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px; }
-.social-links a { padding:7px 10px; color:var(--ink-2); background:var(--white); border:1px solid var(--line); border-radius:999px; font-size:10px; font-weight:800; }
-.application-row { align-items:flex-start; flex-wrap:wrap; }
-.application-row small { display:block; margin-top:4px; color:var(--muted); font-size:10px; }
-@keyframes live-pulse { 0%,100%{opacity:1} 50%{opacity:.45} }
-
-.share-preview { display:grid; justify-items:center; gap:12px; padding:16px; margin:8px 0 16px; background:var(--paper-2); border-radius:16px; }
-.share-preview img { width:220px; height:220px; background:#fff; border-radius:10px; }
-.share-preview code { max-width:100%; overflow-wrap:anywhere; color:var(--ink-2); font-size:10px; text-align:center; }
+/* Private Job mobile and workspace refinements */
+.bottom-nav button.logged-in-admin{color:var(--ink);background:transparent;box-shadow:none}
+.hr-name-line{margin-top:-12px;margin-bottom:12px;color:var(--muted);font-size:13px}
+.quick-workspace-actions{display:grid;gap:12px}.quick-workspace-actions .workspace-action{display:grid;gap:7px;padding:14px;background:var(--white);border:1px solid var(--line);border-radius:14px}
+@media(max-width:520px){.page{width:min(100% - 24px,1180px);padding-top:18px}.panel{padding:15px}.bottom-nav{right:10px;bottom:10px;left:10px}.identity-banner{align-items:flex-start;padding:14px}}

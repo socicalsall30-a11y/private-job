@@ -585,7 +585,7 @@ async function pullRemoteStore() {
     state.store.jobs=jobRows.map(localJob).filter(j=>j?.id&&j.title);
     state.store.dailyUpdates=updateRows.map(x=>({...x,authorId:x.authorId||x.author_id,hrId:x.hrId||x.hr_id,authorName:x.authorName||x.author_name,imageData:x.imageData||x.image_data,imageUrl:x.imageUrl||x.image_url,createdAt:x.createdAt||x.created_at})).filter(x=>x?.id);
     state.supabaseError='';persist();render();
-  }catch(error){state.supabaseError=error.message;showToast(`Cloud fetch failed: ${error.message}`);}
+  }catch(error){state.supabaseError=error.message;if(!state.modal&&!state.drawer)showToast(`Cloud fetch failed: ${error.message}`);}
   finally{state.remotePullInProgress=false;}
 }
 function loadStore() {
@@ -858,7 +858,29 @@ function renderContent() {
   if (state.route === 'auth') return authPage();
   return homeView();
 }
-function render() { try { app.innerHTML = renderContent(); } catch(error) { console.error('Private Job render error',error); app.innerHTML = '<main class="page"><section class="panel"><h1>Private Job is recovering</h1><p>Some saved data could not be displayed. Your recovery backup has been preserved. Reload the page to retry.</p><button class="button mint" onclick="location.reload()">Reload portal</button></section></main>'; } }
+function render() {
+  try {
+    const activeEl = document.activeElement;
+    const isTypingInModal = Boolean(state.modal && activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'SELECT'));
+    const savedFieldName = isTypingInModal ? activeEl.name : '';
+    const savedValue = isTypingInModal ? activeEl.value : '';
+    const selStart = isTypingInModal && typeof activeEl.selectionStart === 'number' ? activeEl.selectionStart : null;
+    const selEnd = isTypingInModal && typeof activeEl.selectionEnd === 'number' ? activeEl.selectionEnd : null;
+
+    app.innerHTML = renderContent();
+
+    if (isTypingInModal && savedFieldName) {
+      const nextInput = app.querySelector(`.modal input[name="${savedFieldName}"], .modal textarea[name="${savedFieldName}"], .modal select[name="${savedFieldName}"]`);
+      if (nextInput) {
+        nextInput.value = savedValue;
+        nextInput.focus();
+        if (selStart !== null && selEnd !== null && typeof nextInput.setSelectionRange === 'function') {
+          try { nextInput.setSelectionRange(selStart, selEnd); } catch (_) {}
+        }
+      }
+    }
+  } catch(error) { console.error('Private Job render error',error); app.innerHTML = '<main class="page"><section class="panel"><h1>Private Job is recovering</h1><p>Some saved data could not be displayed. Your recovery backup has been preserved. Reload the page to retry.</p><button class="button mint" onclick="location.reload()">Reload portal</button></section></main>'; }
+}
 
 function nextHrId() {
   const ids = state.store.users.filter(user => user.role === 'hr').map(user => Number(String(user.hrId || '').replace('HR-', ''))).filter(Boolean);
@@ -1105,7 +1127,7 @@ app.addEventListener('input', event => {
 document.addEventListener('touchend', event => { const target = event.target.closest('[data-action="secret-trigger"]'); if (target) { event.preventDefault(); secretTap(); } }, { passive: false });
 window.addEventListener('hashchange', () => { readHash(); render(); });
 
-loadStore(); readHash(); render(); pullRemoteStore(); setInterval(() => { if (supabaseEnabled() && !state.remotePullInProgress) pullRemoteStore(); }, 5000); window.addEventListener('focus', () => pullRemoteStore()); document.addEventListener('visibilitychange', () => { if (!document.hidden) pullRemoteStore(); });
+loadStore(); readHash(); render(); pullRemoteStore(); setInterval(() => { if (supabaseEnabled() && !state.remotePullInProgress && !state.modal) pullRemoteStore(); }, 5000); window.addEventListener('focus', () => pullRemoteStore()); document.addEventListener('visibilitychange', () => { if (!document.hidden) pullRemoteStore(); });
 setInterval(() => { if (!state.modal && !state.drawer && ['home', 'jobs'].includes(state.route)) render(); }, 15000);
 
 window.addEventListener('pageshow',()=>{const sid=localStorage.getItem(`${APP_KEY}:session`);if(!state.store.session&&sid&&state.store.users.some(u=>u.id===sid)){state.store.session={userId:sid};persist();render();}});
